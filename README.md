@@ -96,6 +96,12 @@ These credentials are for local development only. Change them before exposing a 
 
 Protected routes require `Authorization: Bearer <token>`. Doctor self-registration creates an account pending admin approval; seeded doctors are approved. Appointment mutations verify the requesting user's relationship to the appointment and enforce role rules.
 
+## Publish the frontend with GitHub Pages
+
+The workflow at `.github/workflows/deploy-pages.yml` builds and publishes the React client whenever a commit is pushed to `main`. In the GitHub repository, open **Settings → Pages** and set the build source to **GitHub Actions**. After the workflow succeeds, the site URL is `https://bushrapopalzai009-gif.github.io/Hospital_Appointment_System/`.
+
+GitHub Pages hosts static files only; it does not run this Express API or MongoDB. To make sign-in and appointment actions work on the public site, deploy the `server/` API and MongoDB separately, then add a repository Actions variable named `VITE_API_URL` with the public API base URL (for example, `https://api.example.com/api`). Without that backend, the public pages can render but data-backed actions will be unavailable.
+
 ## Notes
 
 - Vite proxies `/api` requests to the local Express service.
