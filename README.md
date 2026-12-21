@@ -75,6 +75,16 @@ For Windows users, the easiest option is to double-click [`run.bat`](run.bat). I
 
    The API is available at `http://localhost:5000`, the client at `http://localhost:5173`, and health status at `/api/health`.
 
+## Run from Visual Studio Code
+
+1. Open the project root folder in VS Code.
+2. On the first run, open **Terminal → Run Task… → Carepoint: first-time setup**. This installs the root, API, and frontend packages and creates `server/.env` with a development JWT secret.
+3. Start MongoDB locally or set the MongoDB Atlas URI in `server/.env`.
+4. Press **F5** and choose **Carepoint: Run website**. VS Code starts the frontend and API, then opens the website at `http://localhost:5173`.
+5. To load sample accounts and doctors, use **Terminal → Run Task… → Carepoint: seed demo data** after MongoDB is available.
+
+The launch profiles and tasks are in `.vscode/launch.json` and `.vscode/tasks.json`. The API can also be started by choosing **Carepoint: Debug API**.
+
 ## Demo accounts
 
 Seeded local development password for all demo users: `Carepoint2026!`
