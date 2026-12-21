@@ -21,9 +21,16 @@ const appointmentSchema = new mongoose.Schema({
 }, { timestamps: true });
 const departmentSchema = new mongoose.Schema({ name: { type: String, unique: true, required: true }, description: String, icon: String }, { timestamps: true });
 const notificationSchema = new mongoose.Schema({ userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, title: String, message: String, type: String, isRead: { type: Boolean, default: false } }, { timestamps: true });
+const contactMessageSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, maxlength: 100 },
+  email: { type: String, required: true, lowercase: true, trim: true, maxlength: 254 },
+  message: { type: String, required: true, trim: true, maxlength: 2000 },
+  status: { type: String, enum: ['new', 'read', 'resolved'], default: 'new' }
+}, { timestamps: true });
 export const User = mongoose.model('User', userSchema);
 export const Doctor = mongoose.model('Doctor', doctorSchema);
 export const Patient = mongoose.model('Patient', patientSchema);
 export const Appointment = mongoose.model('Appointment', appointmentSchema);
 export const Department = mongoose.model('Department', departmentSchema);
 export const Notification = mongoose.model('Notification', notificationSchema);
+export const ContactMessage = mongoose.model('ContactMessage', contactMessageSchema);

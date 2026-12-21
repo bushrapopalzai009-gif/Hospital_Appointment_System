@@ -12,6 +12,7 @@ A full-stack appointment platform built with MongoDB, Express, React, and Node.j
 - Appointment confirmation, cancellation, rescheduling, and completion actions with user notifications.
 - Patient and doctor dashboards, a doctor availability editor, and admin workflows for doctor approval, patient account management, appointments, and departments.
 - Admin overview with live database counts and appointment status summaries.
+- Customer contact form with server-side validation, MongoDB persistence, and an admin inquiry inbox with read/resolved states.
 - Responsive public pages, forms, helpful empty/error states, and seeded development accounts.
 
 ## Technology
@@ -94,7 +95,8 @@ These credentials are for local development only. Change them before exposing a 
 | Doctors | `GET /api/doctors`, `GET /api/doctors/:id`, `GET /api/doctors/:id/availability`, `PUT /api/doctors/:id/availability` |
 | Appointments | `POST /api/appointments`, `GET /api/appointments`, `GET /api/appointments/:id`, `PATCH/DELETE /api/appointments/:id` |
 | Notifications | `GET /api/notifications`, `PATCH /api/notifications/:id/read` |
-| Admin | `GET /api/admin/overview`, `GET /api/admin/users`, `GET/PATCH/POST /api/admin/doctors`, `GET /api/admin/appointments`, department creation |
+| Admin | `GET /api/admin/overview`, `GET/PATCH /api/admin/users`, `GET/PATCH/POST /api/admin/doctors`, `GET /api/admin/appointments`, `GET/PATCH /api/admin/messages`, department creation |
+| Contact | `POST /api/contact` |
 
 Protected routes require `Authorization: Bearer <token>`. Doctor self-registration creates an account pending admin approval; seeded doctors are approved. Appointment mutations verify the requesting user's relationship to the appointment and enforce role rules.
 
